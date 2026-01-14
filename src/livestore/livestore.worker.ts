@@ -7,7 +7,7 @@ makeWorker({
   schema,
   sync: {
     backend: makeWsSync({
-      url: `http://localhost:8788/sync`,
+      url: `http://localhost:8787/sync`,
     }),
     initialSyncOptions: { _tag: "Blocking", timeout: 5000 },
   },

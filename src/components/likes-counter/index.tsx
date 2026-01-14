@@ -1,12 +1,14 @@
+import { likesStoreOptions } from '@/livestore';
+import { useStore } from '@livestore/react';
 import { Heart, HeartCrack } from "lucide-react";
 
 import { likesCount$ } from "@/livestore/queries";
 import { events } from "@/livestore/schema";
 import { LikeButton } from "@/components/like-button";
-import { LikesProvider, useLikesStore } from "./provider";
+import { LikesProvider } from "./provider";
 
 function LikesButton({ slug }: { slug: string }) {
-  const store = useLikesStore({ slug });
+  const store = useStore(likesStoreOptions(slug));
   const likesData = store.useQuery(likesCount$);
 
   const count = likesData.count;
@@ -52,8 +54,8 @@ export function LikesCounter({
 }) {
   return (
     <LikesProvider
-      renderLoading={() => <LikesShell isLoading>...</LikesShell>}
-      renderError={() => fallback || <LikesShell isError>Like</LikesShell>}
+      loading={<LikesShell isLoading>...</LikesShell>}
+      error={fallback || <LikesShell isError>Like</LikesShell>}
     >
       <LikesButton slug={slug} />
     </LikesProvider>
